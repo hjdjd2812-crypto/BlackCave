@@ -1,0 +1,66 @@
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --accent: #38bdf8;
+    --text: #f8fafc;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0; padding: 20px; direction: rtl;
+}
+
+.container { max-width: 1000px; margin: auto; }
+
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px; background: var(--card); border-radius: 15px; margin-bottom: 20px;
+}
+
+.btn-settings-icon {
+    background: #334155; border: none; color: white; padding: 10px 15px;
+    border-radius: 10px; cursor: pointer; transition: 0.3s;
+}
+
+.btn-settings-icon:hover { background: var(--accent); color: var(--bg); }
+
+.input-card {
+    background: var(--card); padding: 20px; border-radius: 15px; margin-bottom: 20px;
+}
+
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
+
+input {
+    background: #0f172a; border: 1px solid #334155; color: white;
+    padding: 12px; border-radius: 8px; outline: none;
+}
+
+.btn-primary { background: var(--accent); color: var(--bg); font-weight: bold; border: none; border-radius: 8px; cursor: pointer; }
+
+.table-container { background: var(--card); padding: 20px; border-radius: 15px; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th { text-align: right; color: #94a3b8; padding: 12px; border-bottom: 1px solid #334155; }
+td { padding: 12px; border-bottom: 1px solid #1e293b; }
+
+.status-badge { padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: bold; }
+.active { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+.warning { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+.expired { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+/* Modal Styles */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 1000; }
+.modal-content { background: var(--card); margin: 10% auto; padding: 25px; width: 400px; border-radius: 20px; border: 1px solid var(--accent); }
+
+.withdraw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+.person-card { background: #0f172a; padding: 15px; border-radius: 12px; text-align: center; }
+.person-card input { width: 80%; margin-bottom: 10px; }
+.person-card button { background: var(--danger); color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+
+.profit-summary { background: rgba(56, 189, 248, 0.1); padding: 15px; border-radius: 10px; text-align: center; font-size: 18px; }
+.btn-close { width: 100%; margin-top: 15px; padding: 10px; background: #334155; color: white; border: none; border-radius: 8px; cursor: pointer; }

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACK CAVE GYM</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <h1>BLACK CAVE GYM</h1>
+                <div class="stats-mini">
+                    الكل: <span id="totalCount">0</span> | النشطين: <span id="activeCount" style="color:var(--success)">0</span>
+                </div>
+            </div>
+            <button onclick="openFinanceModal()" class="btn-settings-icon">💰 السجل والمالية</button>
+        </header>
+
+        <section class="input-card">
+            <div class="form-grid">
+                <input type="text" id="name" placeholder="اسم المشترك">
+                <input type="tel" id="phone" placeholder="رقم الهاتف">
+                <input type="number" id="price" placeholder="سعر الاشتراك">
+                <button onclick="addMember()" class="btn-primary">إضافة</button>
+            </div>
+        </section>
+
+        <section class="list-section">
+            <input type="text" id="searchInput" onkeyup="searchMember()" placeholder="بحث سريع عن اسم...">
+            <div id="memberCards" class="cards-grid"></div>
+        </section>
+    </div>
+
+    <div id="financeModal" class="modal">
+        <div class="modal-content">
+            <h3>تسجيل سحب جديد</h3>
+            <div class="withdraw-grid">
+                <div class="person-card">
+                    <b>منتظر</b>
+                    <input type="number" id="withdrawMontather" placeholder="المبلغ">
+                    <button onclick="handleWithdraw('منتظر')">سحب</button>
+                </div>
+                <div class="person-card">
+                    <b>علاء</b>
+                    <input type="number" id="withdrawAlaa" placeholder="المبلغ">
+                    <button onclick="handleWithdraw('علاء')">سحب</button>
+                </div>
+            </div>
+            <hr>
+            <h4>سجل السحوبات (العمليات الأخيرة)</h4>
+            <div id="withdrawLogs" class="logs-list"></div>
+            <button onclick="closeFinanceModal()" class="btn-close">إغلاق</button>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h3>تعديل البيانات</h3>
+            <input type="text" id="editNameInput" placeholder="الاسم">
+            <label style="display:block; margin-top:10px;">تاريخ الانتهاء الجديد:</label>
+            <input type="date" id="editDateInput">
+            <div class="modal-footer" style="margin-top:15px; display:flex; gap:10px;">
+                <button onclick="saveEdit()" class="btn-primary" style="flex:1">حفظ</button>
+                <button onclick="closeModal()" class="btn-close" style="flex:1; margin:0">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
